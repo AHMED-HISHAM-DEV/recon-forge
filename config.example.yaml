@@ -1,0 +1,57 @@
+# Example Recon Forge configuration.
+# Secrets (API keys) are loaded from environment variables — NEVER put them here.
+#
+# Supported env vars:
+#   SHODAN_API_KEY
+#   BINARYEDGE_API_KEY
+#   SECURITYTRAILS_API_KEY
+#   VIRUSTOTAL_API_KEY
+#   CHAOS_API_KEY
+
+http:
+  timeout: 15.0
+  max_retries: 3
+  retry_backoff: 0.5
+  concurrency: 50
+  user_agent: "recon-forge/0.1"
+  verify_tls: false
+  follow_redirects: true
+
+dns:
+  resolvers:
+    - 1.1.1.1
+    - 8.8.8.8
+    - 9.9.9.9
+  timeout: 5.0
+  concurrency: 100
+  record_types: [A, AAAA, CNAME, MX, TXT, NS, SOA, SRV, CAA]
+
+subdomains:
+  max_subdomains: 10000
+  # wordlist: /opt/SecLists/Discovery/DNS/deepmagic.com-prefixes-top50000.txt
+  # permutation_wordlist: /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
+  use_crtsh: true
+  use_hackertarget: true
+  use_otx: true
+  use_wayback: true
+  use_permutations: true
+  external_tools: [subfinder, amass]
+
+validation:
+  ports: [80, 443, 8080, 8443]
+  concurrency: 100
+  timeout: 10.0
+  prefer_httpx: true
+
+crawler:
+  max_depth: 2
+  max_pages_per_host: 50
+  concurrency: 10
+  respect_robots: true
+
+output:
+  directory: reports
+  formats: [json, markdown]
+
+scope: []
+# modules: [dns, whois, subdomain_discovery, validation, fingerprint, crawler]
